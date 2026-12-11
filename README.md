@@ -1,5 +1,3 @@
-# Intermittent-Fasting---visual-schedule
-Fasting - visual clock
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,14 +52,14 @@ Fasting - visual clock
       width: 100%;
     }
     .current-phase {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       display: inline-block;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
-    .live-time { font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .live-time { font-size: 1.85rem; font-weight: 800; font-variant-numeric: tabular-nums; }
     .next-event { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
 
     .controls { display: flex; gap: 10px; width: 100%; }
@@ -89,6 +87,7 @@ Fasting - visual clock
       font-weight: 700;
       text-align: center;
       animation: pulse 1.2s infinite;
+      cursor: pointer;
     }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.82; } }
 
@@ -97,7 +96,7 @@ Fasting - visual clock
       border-radius: 18px;
       padding: 14px 16px;
     }
-    .schedule-card h2 { font-size: 0.95rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .schedule-card h2 { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
     .event-item {
       display: flex;
       justify-content: space-between;
@@ -110,7 +109,7 @@ Fasting - visual clock
     .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
     .event-title { font-weight: 600; font-size: 0.95rem; }
     .event-sub { font-size: 0.78rem; color: var(--muted); }
-    .event-time { font-size: 0.85rem; font-weight: 600; color: var(--accent); text-align: right; }
+    .event-time { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: right; }
   </style>
 </head>
 <body>
@@ -146,27 +145,25 @@ Fasting - visual clock
   </div>
 
   <script>
-    // Schedule defined in minutes from midnight (0 = 12:00 AM, 1440 = 12:00 AM next day)
     const SCHEDULE = [
-      { start: 0,    end: 360,  name: "Sleep",            sub: "Rest & recovery",               color: "#6366f1", timeStr: "10:00 PM – 6:00 AM" },
-      { start: 360,  end: 390,  name: "Morning Workout",  sub: "30 min fasted training",        color: "#f97316", timeStr: "6:00 AM – 6:30 AM" },
-      { start: 390,  end: 720,  name: "Fasting Window",   sub: "Water, black coffee, tea",      color: "#0ea5e9", timeStr: "6:30 AM – 12:00 PM" },
-      { start: 720,  end: 780,  name: "Meal 1",           sub: "Target: 500–600 kcal (Protein)",color: "#10b981", timeStr: "12:00 PM – 1:00 PM" },
-      { start: 780,  end: 1080, name: "Fasting Window",   sub: "Hydrate between meals",         color: "#0ea5e9", timeStr: "1:00 PM – 6:00 PM" },
+      { start: 0,    end: 360,  name: "Sleep",            sub: "Rest & recovery",                color: "#6366f1", timeStr: "10:00 PM – 6:00 AM" },
+      { start: 360,  end: 390,  name: "Morning Workout",  sub: "30 min fasted training",         color: "#f97316", timeStr: "6:00 AM – 6:30 AM" },
+      { start: 390,  end: 720,  name: "Fasting Window",   sub: "Water, black coffee, tea",       color: "#0ea5e9", timeStr: "6:30 AM – 12:00 PM" },
+      { start: 720,  end: 780,  name: "Meal 1",           sub: "Target: 500–600 kcal (Protein)", color: "#10b981", timeStr: "12:00 PM – 1:00 PM" },
+      { start: 780,  end: 1080, name: "Fasting Window",   sub: "Hydrate between meals",          color: "#0ea5e9", timeStr: "1:00 PM – 6:00 PM" },
       { start: 1080, end: 1140, name: "Meal 2",           sub: "Target: 500–600 kcal (Balanced)",color: "#10b981", timeStr: "6:00 PM – 7:00 PM" },
-      { start: 1140, end: 1320, name: "Evening Fast",     sub: "Wind down • Water / herbal tea",color: "#0ea5e9", timeStr: "7:00 PM – 10:00 PM" },
-      { start: 1320, end: 1440, name: "Sleep",            sub: "Rest & recovery",               color: "#6366f1", timeStr: "10:00 PM – 6:00 AM" }
+      { start: 1140, end: 1320, name: "Evening Fast",     sub: "Wind down • Water / herbal tea", color: "#0ea5e9", timeStr: "7:00 PM – 10:00 PM" },
+      { start: 1320, end: 1440, name: "Sleep",            sub: "Rest & recovery",                color: "#6366f1", timeStr: "10:00 PM – 6:00 AM" }
     ];
 
-    // Unique display items for the list below
     const DISPLAY_EVENTS = [
-      SCHEDULE[1], // 6:00 AM Workout
-      SCHEDULE[2], // 6:30 AM Fast
-      SCHEDULE[3], // 12:00 PM Meal 1
-      SCHEDULE[4], // 1:00 PM Fast
-      SCHEDULE[5], // 6:00 PM Meal 2
-      SCHEDULE[6], // 7:00 PM Evening Fast
-      SCHEDULE[0]  // 10:00 PM Sleep
+      SCHEDULE[1],
+      SCHEDULE[2],
+      SCHEDULE[3],
+      SCHEDULE[4],
+      SCHEDULE[5],
+      SCHEDULE[6],
+      SCHEDULE[0]
     ];
 
     let alertsEnabled = false;
@@ -201,12 +198,10 @@ Fasting - visual clock
       const svg = document.getElementById("clockSvg");
       let html = "";
 
-      // Draw colored time segments
       SCHEDULE.forEach(seg => {
         html += `<path d="${createArcPath(122, 72, seg.start, seg.end)}" fill="${seg.color}" stroke="#1e293b" stroke-width="1.5" />`;
       });
 
-      // Draw hour ticks and labels around outside
       for (let h = 0; h < 24; h++) {
         const angle = (h / 24) * 360;
         const pIn = polarToCartesian(125, angle);
@@ -215,12 +210,11 @@ Fasting - visual clock
 
         if (h % 2 === 0) {
           const pText = polarToCartesian(147, angle);
-          const label = h === 0 ? "12a" : h === 12 ? "12p" : h < 12 ? `${h}a` : `${h-12}p`;
+          const label = h === 0 ? "12a" : h === 12 ? "12p" : h < 12 ? `${h}a` : `${h - 12}p`;
           html += `<text x="${pText.x}" y="${pText.y}" fill="#cbd5e1" font-size="10.5" font-weight="${h % 6 === 0 ? '700' : '400'}" text-anchor="middle" dominant-baseline="middle">${label}</text>`;
         }
       }
 
-      // Clock hand (updated every second)
       html += `<line id="timeHand" x1="0" y1="0" x2="0" y2="-118" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />`;
       html += `<circle cx="0" cy="0" r="6" fill="#ffffff" />`;
       svg.innerHTML = html;
@@ -247,10 +241,20 @@ Fasting - visual clock
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
 
-        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 pleasant chime
+        const notes = [523.25, 659.25, 783.99];
         notes.forEach((freq, i) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.16);
           gain.gain.setValueAtTime(0.25, audioCtx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.16 + 0.6);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.16);
+          osc.stop(audioCtx.currentTime + i * 0.16 + 0.65);
+        });
+        if (isTest) showBanner("Chime test successful! Alerts are ready.");
+      } catch (e) {
+        console.log("Audio blocked until user taps screen.");
+      }
