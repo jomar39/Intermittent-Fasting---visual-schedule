@@ -242,5 +242,4 @@
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(audioCtx.currentTime + i * 0.16);
-          osc.stop(audioCtx.currentTime + i * 0.16 + 0.65);
-        }
+          osc.stop(audioCtx.currentTime + i * 0.16 + 
